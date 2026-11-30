@@ -7,6 +7,29 @@ const config: HardhatUserConfig = {
   vyper: {
     version: "0.3.0",
   },
+  networks: {
+    kairos: {
+      url: "https://public-en-kairos.node.kaia.io",
+      accounts: [
+        "0x423a6bbe5538b901ba40bf24b989a3b67b7cabbfe50de04e5f52c933cdc11ae1"
+      ],
+    },
+  },
+  etherscan: {
+    apiKey: {
+      kairos: "unnecessary",
+    },
+    customChains: [
+      {
+        network: "kairos",
+        chainId: 1001,
+        urls: {
+          apiURL: "https://compiler-api-v2.kaiascan.io/kairos/hardhat-verify",
+          browserURL: "https://kairos.kaiascan.io",
+        }
+      },
+    ]
+  }
 };
 
 export default config;
